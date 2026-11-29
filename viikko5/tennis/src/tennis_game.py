@@ -38,21 +38,21 @@ class TennisGame:
                 score = "Win for player2"
         # else we do this shit
         else:
-            temp_score = 0
-            for i in range(1, 3):
-                if i == 1:
-                    temp_score = self.player1_score
+            current_player_score = 0
+            for player_number in range(1, 3):
+                if player_number == 1:
+                    current_player_score = self.player1_score
                 else:
                     score = score + "-"
-                    temp_score = self.player2_score
+                    current_player_score = self.player2_score
 
-                if temp_score == 0:
+                if current_player_score == 0:
                     score = score + "Love"
-                elif temp_score == 1:
+                elif current_player_score == 1:
                     score = score + "Fifteen"
-                elif temp_score == 2:
+                elif current_player_score == 2:
                     score = score + "Thirty"
-                elif temp_score == 3:
+                elif current_player_score == 3:
                     score = score + "Forty"
 
         return score
