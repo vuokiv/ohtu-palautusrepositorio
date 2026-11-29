@@ -13,7 +13,6 @@ class TennisGame:
 
     def get_score(self):
         score = ""
-        temp_score = 0
 
         # If equal we just print these and nothing else
         if self.player1_score == self.player2_score:
@@ -27,18 +26,19 @@ class TennisGame:
                 score = "Deuce"
         # If not equal, and we fulfill those conditions, we print the advantage or win for player
         elif self.player1_score >= 4 or self.player2_score >= 4:
-            minus_result = self.player1_score - self. player2_score
+            score_diff = self.player1_score - self. player2_score
 
-            if minus_result == 1:
+            if score_diff == 1:
                 score = "Advantage player1"
-            elif minus_result == -1:
+            elif score_diff == -1:
                 score = "Advantage player2"
-            elif minus_result >= 2:
+            elif score_diff >= 2:
                 score = "Win for player1"
             else:
                 score = "Win for player2"
         # else we do this shit
         else:
+            temp_score = 0
             for i in range(1, 3):
                 if i == 1:
                     temp_score = self.player1_score
