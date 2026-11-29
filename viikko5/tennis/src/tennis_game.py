@@ -48,10 +48,8 @@ class TennisGame:
         return f"{player1_score_name}-{player2_score_name}"
 
     def get_score(self):
-        # If equal we just print these and nothing else
         if self.player1_score == self.player2_score:
             return self._get_score_equal()
-        # If not equal, and we fulfill those conditions, we print the advantage or win for player
         elif (
             self.player1_score >= self.DECISIVE_SCORE_THRESHOLD
             or self.player2_score >= self.DECISIVE_SCORE_THRESHOLD
