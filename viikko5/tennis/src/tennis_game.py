@@ -43,18 +43,9 @@ class TennisGame:
         return point_names[points]
 
     def _get_score_intermediate(self):
-        score = ""
-        current_player_score = 0
-        for player_number in range(1, 3):
-            if player_number == 1:
-                current_player_score = self.player1_score
-            else:
-                score = score + "-"
-                current_player_score = self.player2_score
-
-            score = score + self._get_point_name(current_player_score)
-
-        return score
+        player1_score_name = self._get_point_name(self.player1_score)
+        player2_score_name = self._get_point_name(self.player2_score)
+        return f"{player1_score_name}-{player2_score_name}"
 
     def get_score(self):
         # If equal we just print these and nothing else
