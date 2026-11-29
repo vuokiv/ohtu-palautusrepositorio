@@ -22,6 +22,17 @@ class TennisGame:
             return "Thirty-All"
         return "Deuce"
 
+    def _get_score_decisive(self):
+        score_diff = self.player1_score - self.player2_score
+
+        if score_diff == 1:
+            return "Advantage player1"
+        if score_diff == -1:
+            return "Advantage player2"
+        if score_diff >= 2:
+            return "Win for player1"
+        return "Win for player2"
+
     def get_score(self):
         score = ""
 
@@ -33,16 +44,7 @@ class TennisGame:
             self.player1_score >= self.DECISIVE_SCORE_THRESHOLD
             or self.player2_score >= self.DECISIVE_SCORE_THRESHOLD
         ):
-            score_diff = self.player1_score - self. player2_score
-
-            if score_diff == 1:
-                score = "Advantage player1"
-            elif score_diff == -1:
-                score = "Advantage player2"
-            elif score_diff >= 2:
-                score = "Win for player1"
-            else:
-                score = "Win for player2"
+            score = self._get_score_decisive()
         # else we do this shit
         else:
             current_player_score = 0
