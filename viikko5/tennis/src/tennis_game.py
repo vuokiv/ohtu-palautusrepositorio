@@ -42,6 +42,20 @@ class TennisGame:
         }
         return point_names[points]
 
+    def _get_score_intermediate(self):
+        score = ""
+        current_player_score = 0
+        for player_number in range(1, 3):
+            if player_number == 1:
+                current_player_score = self.player1_score
+            else:
+                score = score + "-"
+                current_player_score = self.player2_score
+
+            score = score + self._get_point_name(current_player_score)
+
+        return score
+
     def get_score(self):
         score = ""
 
@@ -54,16 +68,7 @@ class TennisGame:
             or self.player2_score >= self.DECISIVE_SCORE_THRESHOLD
         ):
             score = self._get_score_decisive()
-        # else we do this shit
         else:
-            current_player_score = 0
-            for player_number in range(1, 3):
-                if player_number == 1:
-                    current_player_score = self.player1_score
-                else:
-                    score = score + "-"
-                    current_player_score = self.player2_score
-
-                score = score + self._get_point_name(current_player_score)
+            score = self._get_score_intermediate()
 
         return score
