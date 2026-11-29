@@ -33,6 +33,15 @@ class TennisGame:
             return "Win for player1"
         return "Win for player2"
 
+    def _get_point_name(self, points):
+        point_names = {
+            0: "Love",
+            1: "Fifteen",
+            2: "Thirty",
+            3: "Forty",
+        }
+        return point_names[points]
+
     def get_score(self):
         score = ""
 
@@ -55,13 +64,6 @@ class TennisGame:
                     score = score + "-"
                     current_player_score = self.player2_score
 
-                if current_player_score == 0:
-                    score = score + "Love"
-                elif current_player_score == 1:
-                    score = score + "Fifteen"
-                elif current_player_score == 2:
-                    score = score + "Thirty"
-                elif current_player_score == 3:
-                    score = score + "Forty"
+                score = score + self._get_point_name(current_player_score)
 
         return score
