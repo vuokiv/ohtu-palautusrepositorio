@@ -1,4 +1,6 @@
 class TennisGame:
+    DECISIVE_SCORE_THRESHOLD = 4
+
     def __init__(self, player1_name, player2_name):
         self.player1_name = player1_name
         self.player2_name = player2_name
@@ -25,7 +27,10 @@ class TennisGame:
             else:
                 score = "Deuce"
         # If not equal, and we fulfill those conditions, we print the advantage or win for player
-        elif self.player1_score >= 4 or self.player2_score >= 4:
+        elif (
+            self.player1_score >= self.DECISIVE_SCORE_THRESHOLD
+            or self.player2_score >= self.DECISIVE_SCORE_THRESHOLD
+        ):
             score_diff = self.player1_score - self. player2_score
 
             if score_diff == 1:
