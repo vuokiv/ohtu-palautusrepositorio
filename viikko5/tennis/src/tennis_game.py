@@ -50,7 +50,7 @@ class TennisGame:
     def get_score(self):
         if self.player1_score == self.player2_score:
             return self._get_score_equal()
-        elif (
+        if (
             self.player1_score >= self.DECISIVE_SCORE_THRESHOLD
             or self.player2_score >= self.DECISIVE_SCORE_THRESHOLD
         ):
