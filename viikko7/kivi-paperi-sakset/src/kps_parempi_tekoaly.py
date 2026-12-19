@@ -1,9 +1,13 @@
 from kivi_paperi_sakset import KiviPaperiSakset
+from tekoaly_parannettu import TekoalyParannettu
 
 
 class KPSParempiTekoaly(KiviPaperiSakset):
-    def _toisen_siirto(self, ensimmaisen_siirto, tekoaly, parempitekoaly):
-        tokan_siirto = parempitekoaly.anna_siirto()
+    def __init__(self):
+        self.tekoaly = TekoalyParannettu(10)
+        
+    def _toisen_siirto(self, ensimmaisen_siirto):
+        tokan_siirto = self.tekoaly.anna_siirto()
         print(f"Tietokone valitsi: {tokan_siirto}")
-        parempitekoaly.aseta_siirto(ensimmaisen_siirto)
+        self.tekoaly.aseta_siirto(ensimmaisen_siirto)
         return tokan_siirto
