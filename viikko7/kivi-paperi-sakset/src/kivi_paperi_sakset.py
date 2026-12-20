@@ -1,6 +1,4 @@
 from tuomari import Tuomari
-from tekoaly import Tekoaly
-from tekoaly_parannettu import TekoalyParannettu
 
 class KiviPaperiSakset:
     def pelaa(self):
