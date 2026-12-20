@@ -1,0 +1,40 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - link "Kivi, paperi, sakset etusivu" [ref=e4] [cursor=pointer]:
+      - /url: ""
+      - generic [aria-hidden] [ref=e5]: KPS
+      - generic [ref=e6]: PIENI PELI, SUURI KUNNIA
+    - generic [ref=e7]: ERÄVOITTOON 3 KIERROSTA + 2 VOITON JOHTO
+  - generic [ref=e8]:
+    - paragraph [ref=e9]: Klassikko alkaa tästä
+    - heading "Kivi, paperi, sakset." [level=1] [ref=e10]: Kivi, paperi,sakset.
+    - paragraph [ref=e11]: Valitse vastustaja. Erän voittoon tarvitaan kolme kierrosvoittoa ja kahden voiton johto; ottelu ratkeaa kolmella erävoitolla ja kahden erän johdolla.
+  - region "Pelinäkymä" [ref=e12]:
+    - generic [ref=e13]:
+      - generic [ref=e14]:
+        - generic [ref=e15]:
+          - paragraph [ref=e16]: 01 / VALITSE PELI
+          - heading "Kenen kanssa pelataan?" [level=2] [ref=e17]
+        - generic [ref=e18]: VALITSE YKSI
+      - generic [ref=e19]:
+        - button "Kaksinpeli Kaksi pelaajaa samalla ruudulla" [ref=e20] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e21]: ↔
+          - generic [ref=e22]: Kaksinpeli
+          - generic [ref=e23]: Kaksi pelaajaa samalla ruudulla
+          - generic [aria-hidden] [ref=e24]: ↗
+        - button "Tekoäly Pelaa tekoälyä vastaan" [ref=e25] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e26]: "01"
+          - generic [ref=e27]: Tekoäly
+          - generic [ref=e28]: Pelaa tekoälyä vastaan
+          - generic [aria-hidden] [ref=e29]: ↗
+        - button "Oppiva tekoäly Haasta muistava vastustaja" [ref=e30] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e31]: ∞
+          - generic [ref=e32]: Oppiva tekoäly
+          - generic [ref=e33]: Haasta muistava vastustaja
+          - generic [aria-hidden] [ref=e34]: ↗
+      - button "Aloita peli" [disabled] [ref=e35]:
+        - text: Aloita peli
+        - generic [aria-hidden] [ref=e36]: →
+  - generic [ref=e37]:
+    - generic [ref=e38]: PERINTEINEN PELI. IKUISESTI UUSI KIERROS.
+    - generic [aria-hidden] [ref=e39]: ✳

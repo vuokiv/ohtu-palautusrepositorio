@@ -1,0 +1,50 @@
+- main [ref=e2]:
+  - link "Kivi, paperi, sakset etusivu" [ref=e4] [cursor=pointer]:
+    - /url: ""
+    - generic [aria-hidden] [ref=e5]: KPS
+    - generic [ref=e6]: PIENI PELI, SUURI KUNNIA
+  - generic [ref=e8]:
+    - paragraph [ref=e9]: Klassikko alkaa tästä
+    - heading "Kivi, paperi, sakset." [level=1] [ref=e10]: Kivi, paperi,sakset.
+    - paragraph [ref=e11]: Valitse vastustaja. Erän voittoon tarvitaan kolme kierrosvoittoa ja kahden voiton johto; ottelu ratkeaa kolmella erävoitolla ja kahden erän johdolla.
+  - region "Pelinäkymä" [ref=e12]:
+    - generic [ref=e40]:
+      - generic [ref=e41]:
+        - generic [ref=e42]:
+          - paragraph [ref=e43]: 02 / PELI KÄYNNISSÄ
+          - heading "Kaksinpeli" [level=2] [ref=e44]
+        - button "Vaihda peliä" [ref=e45] [cursor=pointer]: Vaihda peliä ↗
+      - generic "Erän pistetilanne" [ref=e46]:
+        - generic [ref=e47]:
+          - generic [ref=e48]: SINÄ
+          - strong [ref=e49]: "0"
+        - generic [aria-hidden] [ref=e50]: ":"
+        - generic [ref=e51]:
+          - generic [ref=e52]: VASTUSTAJA
+          - strong [ref=e53]: "0"
+        - generic [ref=e54]:
+          - text: Tasapelit
+          - strong [ref=e55]: "0"
+      - generic "Ottelun erävoitot" [ref=e56]:
+        - generic [ref=e57]: Erävoitot
+        - strong [ref=e58]: 0 – 0
+      - generic "Pelimuodon otteluvoitot" [ref=e59]:
+        - generic [ref=e61]:
+          - text: Sinä
+          - strong [ref=e62]: "0"
+        - generic [ref=e63]:
+          - text: Vastustaja
+          - strong [ref=e64]: "0"
+      - generic [ref=e65]:
+        - paragraph [ref=e66]: Ensimmäisen pelaajan siirto
+        - generic "Valitse siirto" [ref=e67]:
+          - button "Kivi" [ref=e68] [cursor=pointer]:
+            - generic [aria-hidden] [ref=e69]: ✊
+          - button "Paperi" [ref=e71] [cursor=pointer]:
+            - generic [aria-hidden] [ref=e72]: ✋
+          - button "Sakset" [ref=e74] [cursor=pointer]:
+            - generic [aria-hidden] [ref=e75]: ✌
+      - status [ref=e77]: Ensimmäinen kierros — oletko valmis?
+  - generic [ref=e37]:
+    - generic [ref=e38]: PERINTEINEN PELI. IKUISESTI UUSI KIERROS.
+    - generic [aria-hidden] [ref=e39]: ✳

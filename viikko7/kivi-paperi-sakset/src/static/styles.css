@@ -41,7 +41,7 @@ button {
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   font-family: "DM Mono", monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.09em;
 }
 
