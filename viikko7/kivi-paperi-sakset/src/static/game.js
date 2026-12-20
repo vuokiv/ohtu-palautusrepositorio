@@ -8,6 +8,7 @@ const resultMessages = {
 let selectedMode = null;
 let gameId = null;
 let firstMove = null;
+let gameFinished = false;
 
 const setupPanel = document.querySelector("#setup-panel");
 const gamePanel = document.querySelector("#game-panel");
@@ -15,6 +16,7 @@ const startButton = document.querySelector("#start-game");
 const setupError = document.querySelector("#setup-error");
 const secondPlayerPanel = document.querySelector("#second-player-panel");
 const roundResult = document.querySelector("#round-result");
+const gameStatus = document.querySelector("#game-status");
 
 document.querySelectorAll("[data-mode]").forEach((button) => {
   button.addEventListener("click", () => {
@@ -55,8 +57,10 @@ async function startGame() {
     }
 
     gameId = data.game_id;
+    gameFinished = false;
     setupPanel.hidden = true;
     gamePanel.hidden = false;
+    gameStatus.textContent = "02 / PELI KÄYNNISSÄ";
     secondPlayerPanel.hidden = true;
     document.querySelector("#opponent-name").textContent = {
       a: "Kaksinpeli",
@@ -109,14 +113,24 @@ async function playRound(move, opponentMove = null) {
     const opponentName = selectedMode === "a" ? "Toinen pelaaja" : "Tekoäly";
     roundResult.textContent =
       `${resultMessages[data.result]} ${moveNames[data.move]} – ${opponentName} valitsi ${moveNames[data.opponent_move]}.`;
-    document.querySelector("#move-prompt").textContent =
-      selectedMode === "a" ? "Ensimmäisen pelaajan siirto" : "Valitse siirtosi";
+    if (data.finished) {
+      gameFinished = true;
+      gameStatus.textContent = "03 / PELI PÄÄTTYNYT";
+      const ending = data.winner === "player"
+        ? "Voitit koko pelin!"
+        : "Vastustaja voitti koko pelin.";
+      roundResult.textContent += ` ${ending}`;
+      document.querySelector("#move-prompt").textContent = "Peli päättyi — aloita uusi peli pelataksesi uudelleen.";
+    } else {
+      document.querySelector("#move-prompt").textContent =
+        selectedMode === "a" ? "Ensimmäisen pelaajan siirto" : "Valitse siirtosi";
+    }
   } catch (error) {
     roundResult.textContent = error.message;
   } finally {
     firstMove = null;
     secondPlayerPanel.hidden = true;
-    setMoveButtonsDisabled(false);
+    setMoveButtonsDisabled(gameFinished);
   }
 }
 
@@ -138,6 +152,7 @@ function showSetup() {
   selectedMode = null;
   gameId = null;
   firstMove = null;
+  gameFinished = false;
   startButton.disabled = true;
   document.querySelectorAll("[data-mode]").forEach((button) => {
     button.classList.remove("selected");

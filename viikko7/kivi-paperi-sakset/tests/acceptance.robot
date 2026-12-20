@@ -54,6 +54,25 @@ Invalid Move Is Rejected
     &{payload}=    Create Dictionary    move=x
     POST    ${BASE_URL}/api/games/${game-id}/rounds    json=${payload}    expected_status=400
 
+Match Ends When Either Player Reaches Five Wins
+    ${player-game}=    Start Game    a
+    FOR    ${index}    IN RANGE    5
+        ${round}=    Play Round    ${player-game}    k    s
+    END
+    Should Be Equal    ${round}[finished]    ${True}
+    Should Be Equal    ${round}[winner]    player
+    Should Be Equal As Integers    ${round}[score][player]    5
+    &{payload}=    Create Dictionary    move=k    opponent_move=s
+    POST    ${BASE_URL}/api/games/${player-game}/rounds    json=${payload}    expected_status=409
+
+    ${opponent-game}=    Start Game    a
+    FOR    ${index}    IN RANGE    5
+        ${round}=    Play Round    ${opponent-game}    s    k
+    END
+    Should Be Equal    ${round}[finished]    ${True}
+    Should Be Equal    ${round}[winner]    opponent
+    Should Be Equal As Integers    ${round}[score][opponent]    5
+
 *** Keywords ***
 Start Web App
     ${python}=    Evaluate    sys.executable    modules=sys
@@ -69,6 +88,13 @@ Start Game
     ${response}=    POST    ${BASE_URL}/api/games    json=${payload}    expected_status=200
     ${game}=    Call Method    ${response}    json
     RETURN    ${game}[game_id]
+
+Play Round
+    [Arguments]    ${game-id}    ${move}    ${opponent-move}
+    &{payload}=    Create Dictionary    move=${move}    opponent_move=${opponent-move}
+    ${response}=    POST    ${BASE_URL}/api/games/${game-id}/rounds    json=${payload}    expected_status=200
+    ${round}=    Call Method    ${response}    json
+    RETURN    ${round}
 
 Stop Web App
     Terminate Process    webapp    kill=${True}

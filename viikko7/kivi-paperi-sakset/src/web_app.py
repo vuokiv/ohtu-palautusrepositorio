@@ -49,6 +49,11 @@ def pelaa_kierros(pelitunnus):
     if pelitila is None:
         return jsonify({"error": "Peliä ei löydy"}), 404
 
+    peli = pelitila["peli"]
+    tuomari = pelitila["tuomari"]
+    if peli.voittaja(tuomari) is not None:
+        return jsonify({"error": "Peli on jo päättynyt"}), 409
+
     tiedot = request.get_json(silent=True) or {}
     if not isinstance(tiedot, dict):
         return jsonify({"error": "Kierroksen tiedot ovat virheelliset"}), 400
@@ -63,11 +68,10 @@ def pelaa_kierros(pelitunnus):
     ):
         return jsonify({"error": "Toisen pelaajan siirron pitää olla k, p tai s"}), 400
 
-    tuomari = pelitila["tuomari"]
     aiemmat_pisteet = tuomari.ekan_pisteet, tuomari.tokan_pisteet, tuomari.tasapelit
 
     try:
-        vastustajan_siirto = pelitila["peli"].pelaa_kierros(
+        vastustajan_siirto = peli.pelaa_kierros(
             pelaajan_siirto,
             tuomari,
             vastustajan_siirto,
@@ -82,10 +86,14 @@ def pelaa_kierros(pelitunnus):
     else:
         tulos = "tie"
 
+    voittaja = peli.voittaja(tuomari)
+
     return jsonify({
         "move": pelaajan_siirto,
         "opponent_move": vastustajan_siirto,
         "result": tulos,
+        "finished": voittaja is not None,
+        "winner": voittaja,
         "score": {
             "player": tuomari.ekan_pisteet,
             "opponent": tuomari.tokan_pisteet,

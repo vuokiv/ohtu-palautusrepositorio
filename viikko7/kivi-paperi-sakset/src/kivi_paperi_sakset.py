@@ -7,9 +7,15 @@ class KiviPaperiSakset:
         ekan_siirto = self._ensimmaisen_siirto()
         tokan_siirto = self._toisen_siirto(ekan_siirto)
 
-        while self._onko_ok_siirto(ekan_siirto) and self._onko_ok_siirto(tokan_siirto):
+        while (
+            self._onko_ok_siirto(ekan_siirto)
+            and self._onko_ok_siirto(tokan_siirto)
+            and self.voittaja(tuomari) is None
+        ):
             tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
             print(tuomari)
+            if self.voittaja(tuomari) is not None:
+                break
             ekan_siirto = self._ensimmaisen_siirto()
             tokan_siirto = self._toisen_siirto(ekan_siirto)
 
@@ -17,6 +23,9 @@ class KiviPaperiSakset:
         print(tuomari)
 
     def pelaa_kierros(self, ekan_siirto, tuomari, tokan_siirto=None):
+        if self.voittaja(tuomari) is not None:
+            raise ValueError("Peli on jo päättynyt")
+
         if not self._onko_ok_siirto(ekan_siirto):
             raise ValueError("Ensimmäisen pelaajan siirron pitää olla k, p tai s")
 
@@ -28,6 +37,13 @@ class KiviPaperiSakset:
 
         tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
         return tokan_siirto
+
+    def voittaja(self, tuomari):
+        if tuomari.ekan_pisteet >= 5:
+            return "player"
+        if tuomari.tokan_pisteet >= 5:
+            return "opponent"
+        return None
 
     def _ensimmaisen_siirto(self):
         return input("Ensimmäisen pelaajan siirto: ")
