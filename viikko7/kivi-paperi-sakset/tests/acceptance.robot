@@ -1,4 +1,5 @@
 *** Settings ***
+Library           Browser
 Library           Process
 Library           RequestsLibrary
 Suite Setup       Start Web App
@@ -73,11 +74,34 @@ Match Ends When Either Player Reaches Five Wins
     Should Be Equal    ${round}[winner]    opponent
     Should Be Equal As Integers    ${round}[score][opponent]    5
 
+Can Start And Play A New Game After Winning
+    New Page    ${BASE_URL}
+    Click    css=button[data-mode="a"]
+    Click    css=[data-testid="start-game"]
+    FOR    ${index}    IN RANGE    5
+        Click    css=button[data-player="1"][data-move="k"]
+        Click    css=button[data-player="2"][data-move="s"]
+    END
+    Wait Until Keyword Succeeds    5s    100ms    Score Should Be    css=[data-testid="player-score"]    5
+    ${status}=    Get Text    css=#game-status
+    Should Contain    ${status}    PELI PÄÄTTYNYT
+    Click    css=#new-game
+    Click    css=button[data-mode="a"]
+    Click    css=[data-testid="start-game"]
+    Click    css=button[data-player="1"][data-move="k"]
+    Click    css=button[data-player="2"][data-move="s"]
+    Wait Until Keyword Succeeds    5s    100ms    Score Should Be    css=[data-testid="player-score"]    1
+    Wait Until Keyword Succeeds    5s    100ms    Score Should Be    css=[data-testid="opponent-score"]    0
+    ${result}=    Get Text    css=[data-testid="round-result"]
+    Should Contain    ${result}    Voitit kierroksen!
+
 *** Keywords ***
 Start Web App
     ${python}=    Evaluate    sys.executable    modules=sys
     Start Process    ${python}    web_app.py    cwd=${SRC_DIR}    alias=webapp
     Wait Until Keyword Succeeds    20s    1s    Check Web App
+    New Browser    chromium    headless=${True}
+    New Context
 
 Check Web App
     GET    ${BASE_URL}/api/health    expected_status=200
@@ -96,5 +120,11 @@ Play Round
     ${round}=    Call Method    ${response}    json
     RETURN    ${round}
 
+Score Should Be
+    [Arguments]    ${selector}    ${expected}
+    ${score}=    Get Text    ${selector}
+    Should Be Equal    ${score}    ${expected}
+
 Stop Web App
+    Close Browser
     Terminate Process    webapp    kill=${True}

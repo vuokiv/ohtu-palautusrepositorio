@@ -58,6 +58,7 @@ async function startGame() {
 
     gameId = data.game_id;
     gameFinished = false;
+    setMoveButtonsDisabled(false);
     setupPanel.hidden = true;
     gamePanel.hidden = false;
     gameStatus.textContent = "02 / PELI KÄYNNISSÄ";

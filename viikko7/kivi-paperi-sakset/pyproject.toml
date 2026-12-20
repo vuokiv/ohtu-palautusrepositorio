@@ -10,5 +10,6 @@ dependencies = [
 [dependency-groups]
 test = [
     "robotframework>=7.0",
+    "robotframework-browser>=18.0",
     "robotframework-requests>=0.9",
 ]
