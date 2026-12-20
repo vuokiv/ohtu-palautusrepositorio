@@ -68,7 +68,8 @@ def pelaa_kierros(pelitunnus):
     ):
         return jsonify({"error": "Toisen pelaajan siirron pitää olla k, p tai s"}), 400
 
-    aiemmat_pisteet = tuomari.ekan_pisteet, tuomari.tokan_pisteet, tuomari.tasapelit
+    aiemmat_pisteet = tuomari.ekan_pisteet, tuomari.tokan_pisteet
+    aiemmat_erat = tuomari.ekan_erat, tuomari.tokan_erat
 
     try:
         vastustajan_siirto = peli.pelaa_kierros(
@@ -79,12 +80,21 @@ def pelaa_kierros(pelitunnus):
     except ValueError as virhe:
         return jsonify({"error": str(virhe)}), 400
 
-    if tuomari.ekan_pisteet > aiemmat_pisteet[0]:
+    if tuomari.ekan_erat > aiemmat_erat[0]:
         tulos = "player"
+        eran_voittaja = "player"
+    elif tuomari.tokan_erat > aiemmat_erat[1]:
+        tulos = "opponent"
+        eran_voittaja = "opponent"
+    elif tuomari.ekan_pisteet > aiemmat_pisteet[0]:
+        tulos = "player"
+        eran_voittaja = None
     elif tuomari.tokan_pisteet > aiemmat_pisteet[1]:
         tulos = "opponent"
+        eran_voittaja = None
     else:
         tulos = "tie"
+        eran_voittaja = None
 
     voittaja = peli.voittaja(tuomari)
 
@@ -94,10 +104,16 @@ def pelaa_kierros(pelitunnus):
         "result": tulos,
         "finished": voittaja is not None,
         "winner": voittaja,
+        "set_finished": eran_voittaja is not None,
+        "set_winner": eran_voittaja,
         "score": {
             "player": tuomari.ekan_pisteet,
             "opponent": tuomari.tokan_pisteet,
             "ties": tuomari.tasapelit,
+        },
+        "sets": {
+            "player": tuomari.ekan_erat,
+            "opponent": tuomari.tokan_erat,
         },
     })
 

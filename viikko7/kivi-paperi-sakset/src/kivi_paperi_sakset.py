@@ -4,9 +4,6 @@ class KiviPaperiSakset:
     def pelaa(self):
         tuomari = Tuomari()
 
-        ekan_voitot = 0
-        tokan_voitot = 0
-
         ekan_siirto = self._ensimmaisen_siirto()
         tokan_siirto = self._toisen_siirto(ekan_siirto)
 
@@ -14,25 +11,10 @@ class KiviPaperiSakset:
             self._onko_ok_siirto(ekan_siirto)
             and self._onko_ok_siirto(tokan_siirto)
         ):
-            tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
+            self.pelaa_kierros(ekan_siirto, tuomari, tokan_siirto)
             print(tuomari)
 
-            if (
-                tuomari.ekan_pisteet >= 3
-                and tuomari.ekan_pisteet >= tuomari.tokan_pisteet + 2
-            ):
-                ekan_voitot += 1
-                tuomari.ekan_pisteet = 0
-                tuomari.tokan_pisteet = 0
-            elif (
-                tuomari.tokan_pisteet >= 3
-                and tuomari.tokan_pisteet >= tuomari.ekan_pisteet + 2
-            ):
-                tokan_voitot += 1
-                tuomari.ekan_pisteet = 0
-                tuomari.tokan_pisteet = 0
-
-            if self.voittaja(tuomari, ekan_voitot, tokan_voitot) is not None:
+            if self.voittaja(tuomari) is not None:
                 break
 
             ekan_siirto = self._ensimmaisen_siirto()
@@ -55,14 +37,32 @@ class KiviPaperiSakset:
             raise ValueError("Toisen pelaajan siirron pitää olla k, p tai s")
 
         tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
+        self._kirjaa_eran_voitto(tuomari)
         return tokan_siirto
 
-    def voittaja(self, tuomari, ekan_voitot, tokan_voitot):
-        if ekan_voitot >= 3 and ekan_voitot >= tokan_voitot + 2:
+    def voittaja(self, tuomari):
+        if tuomari.ekan_erat >= 3 and tuomari.ekan_erat >= tuomari.tokan_erat + 2:
             return "player"
-        if tokan_voitot >= 3 and tokan_voitot >= ekan_voitot + 2:
+        if tuomari.tokan_erat >= 3 and tuomari.tokan_erat >= tuomari.ekan_erat + 2:
             return "opponent"
         return None
+
+    def _kirjaa_eran_voitto(self, tuomari):
+        if (
+            tuomari.ekan_pisteet >= 3
+            and tuomari.ekan_pisteet >= tuomari.tokan_pisteet + 2
+        ):
+            tuomari.ekan_erat += 1
+        elif (
+            tuomari.tokan_pisteet >= 3
+            and tuomari.tokan_pisteet >= tuomari.ekan_pisteet + 2
+        ):
+            tuomari.tokan_erat += 1
+        else:
+            return
+
+        tuomari.ekan_pisteet = 0
+        tuomari.tokan_pisteet = 0
 
     def _ensimmaisen_siirto(self):
         return input("Ensimmäisen pelaajan siirto: ")

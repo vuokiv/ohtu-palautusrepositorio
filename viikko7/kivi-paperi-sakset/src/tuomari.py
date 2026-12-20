@@ -4,6 +4,8 @@ class Tuomari:
     def __init__(self):
         self.ekan_pisteet = 0
         self.tokan_pisteet = 0
+        self.ekan_erat = 0
+        self.tokan_erat = 0
         self.tasapelit = 0
 
     def kirjaa_siirto(self, ekan_siirto, tokan_siirto):
@@ -15,7 +17,11 @@ class Tuomari:
             self.tokan_pisteet = self.tokan_pisteet + 1
 
     def __str__(self):
-        return f"Pelitilanne: {self.ekan_pisteet} - {self.tokan_pisteet}\nTasapelit: {self.tasapelit}"
+        return (
+            f"Pelitilanne: {self.ekan_pisteet} - {self.tokan_pisteet}\n"
+            f"Erävoitot: {self.ekan_erat} - {self.tokan_erat}\n"
+            f"Tasapelit: {self.tasapelit}"
+        )
 
     # sisäinen metodi, jolla tarkastetaan tuliko tasapeli
     def _tasapeli(self, eka, toka):

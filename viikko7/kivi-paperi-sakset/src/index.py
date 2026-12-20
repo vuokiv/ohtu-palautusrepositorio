@@ -14,7 +14,9 @@ def main():
         peli = luo_peli(vastaus)
         if peli is None:
             break
-        print("Peli loppuu kun pelaaja antaa virheellisen siirron eli jonkun muun kuin k, p tai s")
+        print("Erän voittaa kolmella kierrosvoitolla ja vähintään kahden voiton johdolla.")
+        print("Ottelun voittaa kolmella erävoitolla ja vähintään kahden erän johdolla.")
+        print("Virheellinen siirto lopettaa pelin.")
         peli.pelaa()
 
 
