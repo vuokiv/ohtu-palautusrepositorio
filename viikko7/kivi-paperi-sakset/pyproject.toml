@@ -1,6 +1,14 @@
 [project]
 name = "kivi-paperi-sakset"
 version = "0.1.0"
-description = ""
+description = "Rock-paper-scissors game with a web interface"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "flask>=3.0",
+]
+
+[dependency-groups]
+test = [
+    "robotframework>=7.0",
+    "robotframework-requests>=0.9",
+]

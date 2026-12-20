@@ -1,0 +1,74 @@
+*** Settings ***
+Library           Process
+Library           RequestsLibrary
+Suite Setup       Start Web App
+Suite Teardown    Stop Web App
+
+*** Variables ***
+${PROJECT_ROOT}    ${CURDIR}${/}..
+${SRC_DIR}         ${PROJECT_ROOT}${/}src
+${BASE_URL}        http://127.0.0.1:5000
+
+*** Test Cases ***
+Home Page And Static Assets Are Served
+    ${response}=    GET    ${BASE_URL}/    expected_status=200
+    Should Contain    ${response.text}    Kivi, paperi, sakset
+    Should Contain    ${response.text}    Oppiva tekoäly
+    GET    ${BASE_URL}/static/game.js    expected_status=200
+    GET    ${BASE_URL}/static/styles.css    expected_status=200
+
+Player Can Play Against The Basic AI
+    ${game-id}=    Start Game    b
+    &{payload}=    Create Dictionary    move=k
+    ${response}=    POST    ${BASE_URL}/api/games/${game-id}/rounds    json=${payload}    expected_status=200
+    ${round}=    Call Method    ${response}    json
+    Should Be Equal    ${round}[move]    k
+    Should Contain    k p s    ${round}[opponent_move]
+    Should Be Equal As Integers    ${round}[score][player]    0
+    Should Be Equal As Integers    ${round}[score][opponent]    1
+
+Two Players Can Play A Round
+    ${game-id}=    Start Game    a
+    &{payload}=    Create Dictionary    move=k    opponent_move=s
+    ${response}=    POST    ${BASE_URL}/api/games/${game-id}/rounds    json=${payload}    expected_status=200
+    ${round}=    Call Method    ${response}    json
+    Should Be Equal    ${round}[result]    player
+    Should Be Equal As Integers    ${round}[score][player]    1
+
+Player Can Play Against The Learning AI
+    ${game-id}=    Start Game    c
+    &{payload}=    Create Dictionary    move=p
+    ${response}=    POST    ${BASE_URL}/api/games/${game-id}/rounds    json=${payload}    expected_status=200
+    ${round}=    Call Method    ${response}    json
+    Should Contain    k p s    ${round}[opponent_move]
+    Should Contain    player opponent tie    ${round}[result]
+
+Invalid Game Mode Is Rejected
+    &{payload}=    Create Dictionary    mode=invalid
+    ${response}=    POST    ${BASE_URL}/api/games    json=${payload}    expected_status=400
+    ${body}=    Call Method    ${response}    json
+    Should Be Equal    ${body}[error]    Tuntematon pelimuoto
+
+Invalid Move Is Rejected
+    ${game-id}=    Start Game    b
+    &{payload}=    Create Dictionary    move=x
+    POST    ${BASE_URL}/api/games/${game-id}/rounds    json=${payload}    expected_status=400
+
+*** Keywords ***
+Start Web App
+    ${python}=    Evaluate    sys.executable    modules=sys
+    Start Process    ${python}    web_app.py    cwd=${SRC_DIR}    alias=webapp
+    Wait Until Keyword Succeeds    20s    1s    Check Web App
+
+Check Web App
+    GET    ${BASE_URL}/api/health    expected_status=200
+
+Start Game
+    [Arguments]    ${mode}
+    &{payload}=    Create Dictionary    mode=${mode}
+    ${response}=    POST    ${BASE_URL}/api/games    json=${payload}    expected_status=200
+    ${game}=    Call Method    ${response}    json
+    RETURN    ${game}[game_id]
+
+Stop Web App
+    Terminate Process    webapp    kill=${True}
